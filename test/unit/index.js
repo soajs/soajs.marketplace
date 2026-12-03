@@ -72,6 +72,7 @@ describe("Starting Unit test", () => {
 
 	it("Unit test for lib", (done) => {
 		require("./lib/sdk.js");
+		require("./lib/request.test.js");
 		done();
 	});
 
