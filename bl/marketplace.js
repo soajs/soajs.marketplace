@@ -9,7 +9,7 @@
 'use strict';
 
 const sdk = require("../lib/sdk");
-const request = require('request');
+const request = require("../lib/request.js");
 const async = require('async');
 
 function getGroups(soajs) {
