@@ -7,7 +7,7 @@
  * Use of this source code is governed by an Apache license that can be
  * found in the LICENSE file at the root of this repository
  */
-const request = require("request");
+const request = require("../../lib/request.js");
 const async = require("async");
 const sdk = require("../../lib/sdk.js");
 
