@@ -117,6 +117,23 @@ describe("Unit test for: lib - request", () => {
 		});
 	});
 
+	it("a form is sent urlencoded even with a json content-type, and its json answer parsed", (done) => {
+		let options = {
+			"method": 'POST',
+			"uri": base + '/json',
+			"json": true,
+			"headers": {"Content-Type": 'application/json'},
+			"form": {"grant_type": 'password', "username": 'u'}
+		};
+		request(options, (error, response, body) => {
+			assert.ifError(error);
+			assert.strictEqual(body.data.body, 'grant_type=password&username=u');
+			assert.strictEqual(body.data.ct, 'application/x-www-form-urlencoded');
+			assert.strictEqual(body.data.accept, 'application/json');
+			done();
+		});
+	});
+
 	it("a string uri without json answers the text", (done) => {
 		request(base + '/text', (error, response, body) => {
 			assert.ifError(error);
