@@ -36,6 +36,6 @@
   },
   "dependencies": {
     "async": "3.2.6",
-    "soajs": "4.1.26"
+    "soajs": "4.1.28"
   }
 }
